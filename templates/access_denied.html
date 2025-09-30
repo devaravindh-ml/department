@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Denied</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container" style="max-width: 500px; border: 2px solid #ef4444; background-color: #fff; margin: 50px auto;">
+        <h1 style="color: #ef4444;">🛑 Access Denied</h1>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <p class="error" style="color: #721c24; background-color: #f8d7da; padding: 10px; border-radius: 6px;">
+                {% for category, message in messages %}
+                    {{ message }}
+                {% endfor %}
+                </p>
+            {% else %}
+                <p>You do not have the necessary permissions (role) to view the requested resource.</p>
+            {% endif %}
+        {% endwith %}
+        
+        <p>Your current role ({{ session.get('role', 'Not Logged In') | capitalize }}) is not authorized for this page.</p>
+        
+        {% if 'role' in session %}
+            <a href="{{ url_for(session['role'] + '_dashboard') }}" class="logout-btn" style="background-color: #f59e0b;">Go to My Dashboard</a>
+        {% endif %}
+
+        <a href="{{ url_for('logout') }}" class="logout-btn" style="background-color: #3b82f6;">Log Out</a>
+    </div>
+</body>
+</html>

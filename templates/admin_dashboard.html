@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container dashboard-view">
+        <h1>Admin Dashboard 👑</h1>
+        <p class="role-info" style="background-color: #ffefff; color: #9c4221;">Role: ADMIN | Access: Full System Rights</p>
+        
+        <h2>System Administration Tools</h2>
+        <div class="tool-buttons">
+            <!-- Admin has full system access (User management, configuration) -->
+            <button style="background-color: #6366f1;">Manage All User Accounts</button>
+            <button style="background-color: #2dd4bf;">View Global System Logs</button>
+            <button style="background-color: #f43f5e;">Delete User Data</button>
+        </div>
+
+        <div class="test-info" style="margin-top: 30px; background-color: #e0f2f1; border-color: #2dd4bf;">
+            **Full Access**: As an Admin, you can access the <a href="{{ url_for('teacher_dashboard') }}" style="color: #4f46e5; text-decoration: underline;">Teacher Dashboard</a> and <a href="{{ url_for('student_dashboard') }}" style="color: #4f46e5; text-decoration: underline;">Student Dashboard</a> without restriction.
+        </div>
+
+        <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+    </div>
+</body>
+</html>

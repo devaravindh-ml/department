@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container dashboard-view">
+        <h1>Teacher Dashboard 🧑‍🏫</h1>
+        <p class="role-info">Role: TEACHER | Access: Full Rights for Assigned Classes</p>
+        
+        <h2>Class Management Tools</h2>
+        <div class="tool-buttons">
+            <!-- Teacher has full access rights (Create, Edit, Delete) -->
+            <button>Record Daily Attendance</button>
+            <button>Edit Student Grades</button>
+            <button>Manage Class Roster</button>
+        </div>
+        
+        <div class="test-info" style="margin-top: 30px;">
+            **Access Rights**: You have full rights to manage classes. You can also view the <a href="{{ url_for('student_dashboard') }}" style="color: #4f46e5; text-decoration: underline;">Student Dashboard</a>. You are blocked from Admin pages.
+        </div>
+
+        <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+    </div>
+</body>
+</html>
